@@ -3,6 +3,13 @@
     width: 100%;
     flex-direction: column;
   }
+
+.description{
+  width: 70%;
+   @media screen and (max-width: 444px) {
+      width: 90%;
+    }
+}
   
   .app__profiles {
     display: flex;

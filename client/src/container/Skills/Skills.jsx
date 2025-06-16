@@ -54,7 +54,7 @@ const Skills = () => {
           ))}
         </motion.div>
         <div className="app__skills-exp">
-          {experiences?.map((experience) => (
+          {experiences?.sort((a,b)=> a.id - b.id)?.map((experience) => (
             <motion.div
               whileInView={{ x: [-100, 0], opacity: [0, 1] }}
               transition={{ duration: 0.5 }}

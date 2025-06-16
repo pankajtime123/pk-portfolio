@@ -56,7 +56,6 @@ const Work = () => {
           "React Native",
           "React Js",
           "HTML & CSS",
-          "Mobile App",
           "Web App",
           "All",
         ].map((item, index) => (

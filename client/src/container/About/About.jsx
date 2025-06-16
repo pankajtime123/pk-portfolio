@@ -37,12 +37,19 @@ const About = () => {
   return (
     <>
       <h2 className="head-text">
-        I Know that <span>Good Design</span> <br />
-        means <span>Good Business</span>
+        Me == <span>{`<Coding/>`}</span> <br />
+        means <span>Great development</span>
       </h2>
 
       <div className="app__profiles">
-        {abouts?.map((about, index) => (
+        <p className="p-text description" style={{ marginTop: 10, fontSize: "1.2rem" }}>
+          Results-driven React Native Developer with excellent experience of building high-performance mobile apps
+          (15M+ downloads) and web platforms. Expertise in React Native, Expo, Next.js, and Firebase, with a focus on
+          UI/UX optimization (e.g., reduced load time by 40%), cross-platform development, and Agile workflows.
+          Delivered 30% revenue growth via animated Skia features and streamlined CI/CD pipelines.
+        </p>
+
+        {/* {abouts?.map((about, index) => (
           <motion.div
             variants={scaleVariants}
             whileInView={scaleVariants.whileInView}
@@ -57,7 +64,7 @@ const About = () => {
               {about.description}
             </p>
           </motion.div>
-        ))}
+        ))} */}
       </div>
     </>
   );
