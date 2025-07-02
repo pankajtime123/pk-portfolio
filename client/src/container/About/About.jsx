@@ -42,12 +42,12 @@ const About = () => {
       </h2>
 
       <div className="app__profiles">
-        <p className="p-text description" style={{ marginTop: 10, fontSize: "1.2rem" }}>
+        <div className="p-text description" style={{ marginTop: 10, fontSize: "1rem", textAlign:'center' }}>
           Results-driven React Native Developer with excellent experience of building high-performance mobile apps
           (15M+ downloads) and web platforms. Expertise in React Native, Expo, Next.js, and Firebase, with a focus on
           UI/UX optimization (e.g., reduced load time by 40%), cross-platform development, and Agile workflows.
           Delivered 30% revenue growth via animated Skia features and streamlined CI/CD pipelines.
-        </p>
+        </div>
 
         {/* {abouts?.map((about, index) => (
           <motion.div
