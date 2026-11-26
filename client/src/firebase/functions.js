@@ -1,43 +1,21 @@
 import {
   getFirestore,
   collection,
-  getDocs,
-  getDoc,
   doc,
+  getDoc,
+  addDoc,
+  serverTimestamp,
 } from "firebase/firestore";
 import { firebaseApp } from ".";
+
 const db = getFirestore(firebaseApp);
 
-// export const getData = async (collectionName) => {
-//   const collectionData = collection(db, collectionName);
-//   const querySnapshot = await getDocs(collectionData);
-
-//   const data = [];
-//   querySnapshot.forEach((doc) => {
-//     data.push({
-//       id: doc.id,
-//       data: doc.data(),
-//     });
-//   });
-
-//   console.log(data);
-//   return data;
-// };
-
-export const getData = async (
-  collectionName,
-  documentId,
-  fieldName = "data"
-) => {
-  console.log("hh", collectionName, documentId, fieldName);
-  const docRef = doc(collection(db, collectionName), documentId);
-  const docSnapshot = await getDoc(docRef);
-
-  if (docSnapshot.exists()) {
-    const fieldData = docSnapshot.get(fieldName);
-    return fieldData;
-  } else {
-    console.log("Document not found!");
-    return null;
-  }
+/** Reads one array field (default `data`) from a single Firestore document. */
+export const getData = async (collectionName, documentId, fieldName = "data") => {
+  const snapshot = await getDoc(doc(collection(db, collectionName), documentId));
+  return snapshot.exists() ? snapshot.get(fieldName) ?? [] : [];
 };
+
+/** Stores a contact-form message in the `messages` collection. */
+export const sendMessage = (message) =>
+  addDoc(collection(db, "messages"), { ...message, createdAt: serverTimestamp() });
